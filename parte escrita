@@ -1,0 +1,51 @@
+O sistema possui entradas e saídas que permitem controlar o funcionamento da iluminação automática da sala técnica.
+
+As entradas do sistema são:
+
+LDR (sensor de luminosidade): responsável por identificar a quantidade de luz no ambiente.
+Botão 1: ativa o modo automático.
+Botão 2: ativa o modo manual de alerta.
+Botão 3: desliga o sistema.
+
+As saídas do sistema são:
+
+LED RGB verde: indica ambiente claro.
+LED RGB amarelo: indica iluminação média.
+LED RGB vermelho: indica ambiente escuro ou alerta manual.
+Todos os LEDs apagados: sistema desligado.
+
+Os componentes utilizados no sistema são:
+
+LDR: sensor que detecta a intensidade da luz do ambiente.
+LED RGB: componente que muda de cor para indicar o estado do ambiente.
+Botões: usados para selecionar os modos de funcionamento.
+Resistores: utilizados para proteger os componentes e controlar corrente elétrica.
+Microcontrolador (como Arduino): responsável por executar a lógica do sistema.
+
+As regras de funcionamento do sistema são:
+
+Quando o botão do modo automático estiver ativado:
+Se o ambiente estiver claro, o LED RGB fica verde.
+Se a iluminação estiver média, o LED RGB fica amarelo.
+Se o ambiente estiver escuro, o LED RGB fica vermelho.
+Quando o botão do modo manual de alerta estiver ativado:
+O LED RGB permanece vermelho, independentemente da leitura do LDR.
+Quando o botão de desligar estiver ativado:
+Todos os LEDs permanecem apagados.
+Caso mais de um botão seja pressionado ao mesmo tempo:
+O sistema deve definir prioridade para evitar conflitos.
+Exemplo de prioridade:
+1º desligar sistema
+2º modo manual de alerta
+3º modo automático
+
+Para controlar o sistema, eu utilizaria estruturas if, pois elas permitem verificar condições e tomar decisões. Primeiro, o sistema verificaria qual botão foi pressionado. Dependendo do botão ativo, ele executaria uma ação diferente.
+
+Exemplo da lógica:
+
+Se o botão de desligar estiver pressionado, apagar todos os LEDs.
+Senão, se o botão de alerta manual estiver pressionado, ligar LED vermelho.
+Senão, se o botão automático estiver pressionado, verificar o valor do LDR:
+Se a luminosidade for alta, ligar LED verde.
+Se a luminosidade for média, ligar LED amarelo.
+Se a luminosidade for baixa, ligar LED vermelho.
